@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.0.0-beta.2] - 2026-11-28
+
+### Fixed
+
+- Apply fetch timeout and retries to response body reads ([#824](https://github.com/tstyche/tstyche/pull/824))
+
 ## [8.0.0-beta.1] - 2026-11-25
 
 ### Fixed
@@ -1115,6 +1121,7 @@ _Stable release based on [1.0.0-rc.2]._
 
 _First pre-release._
 
+[8.0.0-beta.2]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.2
 [8.0.0-beta.1]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.1
 [8.0.0-beta.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.0
 [7.2.5]: https://github.com/tstyche/tstyche/releases/tag/v7.2.5
