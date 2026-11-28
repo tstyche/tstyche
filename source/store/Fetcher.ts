@@ -15,6 +15,8 @@ export interface PackageMetadata {
   versions: Record<string, VersionMetadata>;
 }
 
+export type ResponseHandler<T> = (response: Response) => Promise<T>;
+
 export class Fetcher {
   #onDiagnostics: DiagnosticsHandler;
   #registry: string;
@@ -28,11 +30,12 @@ export class Fetcher {
     this.#timeout = timeout;
   }
 
-  async get(
+  async get<T>(
     request: Request,
+    onResponse: ResponseHandler<T>,
     diagnostic: () => Diagnostic,
     options?: { suppressErrors?: boolean | undefined },
-  ): Promise<Response | undefined> {
+  ): Promise<T | undefined> {
     let delay = 3000;
 
     request.headers.set("User-Agent", `tstyche/__version__ ${process.platform} ${process.arch}`);
@@ -45,8 +48,10 @@ export class Fetcher {
         const response = await fetch(request, { signal: AbortSignal.timeout(this.#timeout) });
 
         if (response.ok) {
-          return response;
+          return await onResponse(response); // awaiting matters, a rejection must land in this try/catch
         }
+
+        await response.body?.cancel();
 
         // do not retry 4xx, except 429 (rate limit)
         if (response.status >= 400 && response.status < 500 && response.status !== 429) {
@@ -85,8 +90,6 @@ export class Fetcher {
     packageSpecifier: string,
     options?: { suppressErrors?: boolean | undefined },
   ): Promise<T | undefined> {
-    const diagnostic = () => Diagnostic.error(StoreDiagnosticText.failedToFetchMetadata(this.#registry));
-
     const request = new Request(new URL(packageSpecifier, this.#registry), {
       headers: {
         // reference: https://github.com/npm/registry/blob/master/docs/responses/package-metadata.md
@@ -94,12 +97,10 @@ export class Fetcher {
       },
     });
 
-    const response = await this.get(request, diagnostic, { suppressErrors: options?.suppressErrors });
+    const onResponse: ResponseHandler<T> = (response) => response.json() as Promise<T>;
 
-    if (!response) {
-      return;
-    }
+    const diagnostic = () => Diagnostic.error(StoreDiagnosticText.failedToFetchMetadata(this.#registry));
 
-    return (await response.json()) as T;
+    return await this.get(request, onResponse, diagnostic, { suppressErrors: options?.suppressErrors });
   }
 }

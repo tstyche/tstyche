@@ -6,7 +6,7 @@ import { Diagnostic, type DiagnosticsHandler } from "#diagnostic";
 import { EventEmitter } from "#events";
 import { Path } from "#path";
 import { Version } from "#version";
-import type { Fetcher, VersionMetadata } from "./Fetcher.js";
+import type { Fetcher, ResponseHandler, VersionMetadata } from "./Fetcher.js";
 import type { LockService } from "./LockService.js";
 import type { Manifest, Resource } from "./Manifest.js";
 import { StoreDiagnosticText } from "./StoreDiagnosticText.js";
@@ -68,18 +68,21 @@ export class PackageService {
     packageSpecifier: string,
     packageResource: Resource,
   ): Promise<Uint8Array | undefined> {
+    const request = new Request(packageResource.tarball, { integrity: packageResource.integrity });
+
     const diagnostic = () => Diagnostic.error(StoreDiagnosticText.failedToFetchPackage(packageSpecifier));
 
-    const request = new Request(packageResource.tarball, { integrity: packageResource.integrity });
-    const response = await this.#fetcher.get(request, diagnostic);
+    const onResponse: ResponseHandler<ArrayBuffer> = (response) => response.arrayBuffer();
 
-    if (!response?.body) {
+    const buffer = await this.#fetcher.get(request, onResponse, diagnostic);
+
+    if (!buffer) {
       return;
     }
 
     let packageJson: Uint8Array | undefined;
 
-    const stream = response.body.pipeThrough<Uint8Array>(new DecompressionStream("gzip"));
+    const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream("gzip"));
     const tarReader = new TarReader(stream);
 
     for await (const file of tarReader.extract()) {
