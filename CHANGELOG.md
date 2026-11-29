@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.0.0-beta.3] - 2026-11-29
+
+### Fixed
+
+- Exclude TypeScript 7.0 from peer dependency range ([#825](https://github.com/tstyche/tstyche/pull/825))
+
 ## [8.0.0-beta.2] - 2026-11-28
 
 ### Fixed
@@ -1121,6 +1127,7 @@ _Stable release based on [1.0.0-rc.2]._
 
 _First pre-release._
 
+[8.0.0-beta.3]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.3
 [8.0.0-beta.2]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.2
 [8.0.0-beta.1]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.1
 [8.0.0-beta.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.0
