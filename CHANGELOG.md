@@ -1,5 +1,9 @@
 # Changelog
 
+## [8.0.0-rc.0] - 2026-12-01
+
+_Release candidate based on [8.0.0-beta.3]._
+
 ## [8.0.0-beta.3] - 2026-11-29
 
 ### Fixed
@@ -1127,6 +1131,7 @@ _Stable release based on [1.0.0-rc.2]._
 
 _First pre-release._
 
+[8.0.0-rc.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-rc.0
 [8.0.0-beta.3]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.3
 [8.0.0-beta.2]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.2
 [8.0.0-beta.1]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.1
