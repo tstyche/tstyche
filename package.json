@@ -71,7 +71,7 @@
     "code-block-writer": "^13.0.3",
     "monocart-coverage-reports": "^3.3.1",
     "pretty-ansi": "^4.0.0",
-    "typescript": "^7.1.0-dev.20261128.1"
+    "typescript": "^7.1.0-dev.20261202.1"
   },
   "peerDependencies": {
     "typescript": ">=5.4 <7.0 || >=7.1"

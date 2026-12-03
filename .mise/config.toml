@@ -1,5 +1,5 @@
 [tools]
-aube = "latest"
+aube = "2.11.1"
 hyperfine = "latest"
 jaq = "latest"
 node = "latest"
