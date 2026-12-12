@@ -64,10 +64,10 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@sourcemeta/jsonschema": "^17.3.3",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@typescript/typescript6": "^6.0.2",
-    "cleaner-spec-reporter": "^2.0.1",
+    "cleaner-spec-reporter": "^3.0.3",
     "code-block-writer": "^13.0.3",
     "monocart-coverage-reports": "^3.3.1",
     "pretty-ansi": "^4.0.0",
