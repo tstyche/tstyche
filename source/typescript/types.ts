@@ -6,8 +6,7 @@ import type { NativeTypeScript } from "./NativeTypeScript.js";
 
 export type CallExpression = tsAst.CallExpression | ts6.CallExpression;
 export type CallbackFunction =
-  | (tsAst.ArrowFunction | tsAst.FunctionExpression)
-  | (ts6.ArrowFunction | ts6.FunctionExpression);
+  (tsAst.ArrowFunction | tsAst.FunctionExpression) | (ts6.ArrowFunction | ts6.FunctionExpression);
 export type CommentRange = tsAst.CommentRange | ts6.CommentRange;
 export type CompilerOptions = tsApi.CompilerOptions | ts6.CompilerOptions;
 export type ConditionalType = tsApi.ConditionalType | ts6.ConditionalType;

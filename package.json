@@ -62,16 +62,16 @@
     "typecheck": "tsc --build --force --verbose"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "@sourcemeta/jsonschema": "^17.3.3",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@typescript/typescript6": "^6.0.2",
     "cleaner-spec-reporter": "^3.0.3",
     "code-block-writer": "^13.0.3",
-    "monocart-coverage-reports": "^3.3.1",
+    "monocart-coverage-reports": "^3.3.2",
     "pretty-ansi": "^4.0.0",
-    "typescript": "^7.1.1-rc"
+    "typescript": "^7.1.2"
   },
   "peerDependencies": {
     "typescript": ">=5.4 <7.0 || >=7.1"
