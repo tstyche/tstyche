@@ -1,5 +1,25 @@
 # Changelog
 
+## [8.0.0] - 2026-12-18
+
+### Added
+
+- **Breaking!** Add TypeScript 7 support ([#763](https://github.com/tstyche/tstyche/pull/763), [#812](https://github.com/tstyche/tstyche/pull/812), [#815](https://github.com/tstyche/tstyche/pull/815), [#820](https://github.com/tstyche/tstyche/pull/#820))
+
+### Fixed
+
+- Exclude TypeScript 7.0 from peer dependency range ([#825](https://github.com/tstyche/tstyche/pull/825))
+- Apply fetch timeout and retries to response body reads ([#824](https://github.com/tstyche/tstyche/pull/824))
+- Increase the default of `TSTYCHE_FETCH_TIMEOUT` from 30s to 60s ([#807](https://github.com/tstyche/tstyche/pull/807))
+- Show enum member property names in `.toHaveProperty()` error messages ([#795](https://github.com/tstyche/tstyche/pull/795))
+
+### Changed
+
+- **Breaking!** Drop support for Node.js 22 ([#821](https://github.com/tstyche/tstyche/pull/821))
+- **Breaking!** Rename `FileLocation` to `FilePosition` ([#776](https://github.com/tstyche/tstyche/pull/776))
+- **Breaking!** Rename `TSTYCHE_TYPESCRIPT_MODULE` environment variable to `TSTYCHE_TYPESCRIPT_SPECIFIER` ([#770](https://github.com/tstyche/tstyche/pull/770))
+- **Breaking!** Remove `TSTYCHE_TIMEOUT` environment variable in favour of `TSTYCHE_FETCH_TIMEOUT` ([#769](https://github.com/tstyche/tstyche/pull/769))
+
 ## [8.0.0-rc.0] - 2026-12-01
 
 _Release candidate based on [8.0.0-beta.3]._
@@ -1131,6 +1151,7 @@ _Stable release based on [1.0.0-rc.2]._
 
 _First pre-release._
 
+[8.0.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0
 [8.0.0-rc.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-rc.0
 [8.0.0-beta.3]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.3
 [8.0.0-beta.2]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.2
