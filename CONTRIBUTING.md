@@ -17,7 +17,7 @@ aube install
 Its `exec` command simplifies running TSTyche using the specific Node.js version. This is useful when working with reported bugs or trying out new features. For example, the following works smoothly only with the recent Node.js versions:
 
 ```shell
-mise exec node@22 -- aube run tstyche template
+mise exec node@24 -- aube run tstyche template
 ```
 
 ### Why `aube`?
