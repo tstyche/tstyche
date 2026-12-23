@@ -59,7 +59,7 @@ export class WatchService {
           case "\u001B" /* Escape */:
           case "q":
           case "x":
-            onClose(CancellationReason.WatchClose);
+            onClose(CancellationReason.Shutdown);
             break;
 
           case "\u000D" /* Return */:
