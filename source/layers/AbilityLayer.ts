@@ -160,7 +160,13 @@ export class AbilityLayer {
     const sourceNode = expect.source[0];
     const targetNode = expect.target?.[0];
 
-    if (!sourceNode || !targetNode || !this.#ts.isIdentifierLike(sourceNode)) {
+    if (
+      !sourceNode ||
+      !targetNode ||
+      !this.#ts.isIdentifierLike(sourceNode) ||
+      !this.#ts.isTupleTypeNode(targetNode) ||
+      targetNode.elements.some((element) => this.#ts.isNamedTupleMember(element))
+    ) {
       return;
     }
 

@@ -6,6 +6,7 @@ import type {
   Identifier,
   ImportDeclaration,
   NamedImports,
+  NamedTupleMember,
   NamespaceImport,
   Node,
   NumericLiteral,
@@ -66,6 +67,10 @@ export abstract class BaseAdapter {
 
   isNamespaceImport(node: Node): node is NamespaceImport {
     return node.kind === this.SyntaxKind.NamespaceImport;
+  }
+
+  isNamedTupleMember(node: Node): node is NamedTupleMember {
+    return node.kind === this.SyntaxKind.NamedTupleMember;
   }
 
   isNumericLiteral(node: Node): node is NumericLiteral {

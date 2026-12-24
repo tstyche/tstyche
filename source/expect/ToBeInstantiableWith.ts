@@ -39,6 +39,23 @@ export class ToBeInstantiableWith extends AbilityMatcherBase {
       return;
     }
 
+    const diagnostics: Array<Diagnostic> = [];
+
+    for (const element of targetNode.elements) {
+      if (this.ts.isNamedTupleMember(element)) {
+        const text = "Tuple members must not be labeled.";
+        const origin = DiagnosticOrigin.fromNode(element.name);
+
+        diagnostics.push(Diagnostic.error(text, origin));
+      }
+    }
+
+    if (diagnostics.length > 0) {
+      onDiagnostics(diagnostics);
+
+      return;
+    }
+
     return {
       explain: () => this.explain(expectNode, sourceNode, targetNode, () => this.getTypeArgumentCountText(targetNode)),
       isMatch: expectNode.abilityDiagnostics.size === 0,

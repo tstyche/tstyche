@@ -28,6 +28,7 @@ export type IndexType = tsApi.IndexType | ts6.IndexType;
 export type IntersectionType = tsApi.IntersectionType | ts6.IntersectionType;
 export type LiteralType = tsApi.LiteralType | ts6.LiteralType;
 export type ModifierFlags = tsApi.ModifierFlags | ts6.ModifierFlags;
+export type NamedTupleMember = tsAst.NamedTupleMember | ts6.NamedTupleMember;
 export type NamespaceImport = tsAst.NamespaceImport | ts6.NamespaceImport;
 export type NamedImports = tsAst.NamedImports | ts6.NamedImports;
 export type Node = tsAst.Node | ts6.Node;
