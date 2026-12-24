@@ -12,6 +12,12 @@ The TSTyche Type Test Runner  <<version>>
 
 Command Line Options
 
+  --checkDeclarationFiles  boolean
+  Check declaration files for type errors.
+
+  --checkSuppressedErrors  boolean
+  Check errors suppressed by '@ts-expect-error' directives.
+
   --config  string
   The path to a TSTyche configuration file.
 
