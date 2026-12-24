@@ -168,8 +168,8 @@ Property '"one-one"' is missing in type '{ "two-two": string; }' but required in
   77 |     expect(KebabCase).type.toAcceptProps({ "two-two": "test" }); // fail
      |                            ~~~~~~~~~~~~~
   78 |   });
-  79 | });
-  80 | 
+  79 | 
+  80 |   test("when shorthand properties are provided", () => {
 
        at ./__typetests__/special-cases.tst.tsx:77:28 ❭ special cases ❭ when kebab-case props are provided
 
@@ -184,4 +184,58 @@ Property '"one-one"' is missing in type '{ "two-two": string; }' but required in
       66 |     function KebabCase(props: KebabProps) {
 
            at ./__typetests__/special-cases.tst.tsx:63:7
+
+Error: Component accepts props of the given type.
+
+  92 | 
+  93 |     expect(Box).type.toAcceptProps({ id, style });
+  94 |     expect(Box).type.not.toAcceptProps({ id, style }); // fail
+     |                          ~~~~~~~~~~~~~
+  95 | 
+  96 |     expect(Box).type.toAcceptProps({
+  97 |       id,
+
+       at ./__typetests__/special-cases.tst.tsx:94:26 ❭ special cases ❭ when shorthand properties are provided
+
+Error: Component accepts props of the given type.
+
+   98 |       style,
+   99 |     });
+  100 |     expect(Box).type.not.toAcceptProps({
+      |                          ~~~~~~~~~~~~~
+  101 |       id,
+  102 |       style,
+  103 |     }); // fail
+
+        at ./__typetests__/special-cases.tst.tsx:100:26 ❭ special cases ❭ when shorthand properties are provided
+
+Error: Component does not accept props of the given type.
+
+Type '{ id: string; color: string; }' is not assignable to type 'IntrinsicAttributes & BoxProps'.
+Property 'color' does not exist on type 'IntrinsicAttributes & BoxProps'.
+
+  106 | 
+  107 |     expect(Box).type.not.toAcceptProps({ id, color });
+  108 |     expect(Box).type.toAcceptProps({ id, color }); // fail
+      |                                          ~~~~~
+  109 | 
+  110 |     expect(Box).type.not.toAcceptProps({
+  111 |       id,
+
+        at ./__typetests__/special-cases.tst.tsx:108:42 ❭ special cases ❭ when shorthand properties are provided
+
+Error: Component does not accept props of the given type.
+
+Type '{ id: string; color: string; }' is not assignable to type 'IntrinsicAttributes & BoxProps'.
+Property 'color' does not exist on type 'IntrinsicAttributes & BoxProps'.
+
+  114 |     expect(Box).type.toAcceptProps({
+  115 |       id,
+  116 |       color,
+      |       ~~~~~
+  117 |     }); // fail
+  118 |   });
+  119 | });
+
+        at ./__typetests__/special-cases.tst.tsx:116:7 ❭ special cases ❭ when shorthand properties are provided
 

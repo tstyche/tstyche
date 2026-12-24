@@ -43,8 +43,14 @@ export class ToAcceptProps extends AbilityMatcherBase {
       diagnostics.push(Diagnostic.error(text, origin));
     } else {
       for (const property of targetNode.properties) {
-        if (!(this.ts.isPropertyAssignment(property) || this.ts.isSpreadAssignment(property))) {
-          const text = "Each property must be a key-value pair or a spread element.";
+        if (
+          !(
+            this.ts.isPropertyAssignment(property) ||
+            this.ts.isShorthandPropertyAssignment(property) ||
+            this.ts.isSpreadAssignment(property)
+          )
+        ) {
+          const text = "Each property must be a key-value pair, a shorthand property or a spread element.";
           const origin = DiagnosticOrigin.fromNode(property);
 
           diagnostics.push(Diagnostic.error(text, origin));

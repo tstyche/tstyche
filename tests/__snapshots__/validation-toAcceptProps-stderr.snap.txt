@@ -106,27 +106,27 @@ Error: The argument must be an object literal with key-value pairs.
 
        at ./__typetests__/toAcceptProps.tst.tsx:74:42
 
-Error: Each property must be a key-value pair or a spread element.
+Error: Each property must be a key-value pair, a shorthand property or a spread element.
 
-  78 |     const b = "no";
-  79 |     const c = { c: true };
-  80 |     expect(Component).type.toAcceptProps({ a: "yes", b, ...c });
-     |                                                      ~
-  81 |   });
-  82 | 
-  83 |   test("property keys must be static identifiers or string literals", () => {
+  77 |   test("must only contain key-value pairs", () => {
+  78 |     const c = { c: true };
+  79 |     expect(Component).type.toAcceptProps({ a: "yes", b() {}, ...c });
+     |                                                      ~~~~~~
+  80 |   });
+  81 | 
+  82 |   test("property keys must be static identifiers or string literals", () => {
 
-       at ./__typetests__/toAcceptProps.tst.tsx:80:54
+       at ./__typetests__/toAcceptProps.tst.tsx:79:54
 
 Error: Property keys must be static identifiers or string literals.
 
-  82 | 
-  83 |   test("property keys must be static identifiers or string literals", () => {
-  84 |     expect(Component).type.toAcceptProps({ ["a"]: "nope" });
+  81 | 
+  82 |   test("property keys must be static identifiers or string literals", () => {
+  83 |     expect(Component).type.toAcceptProps({ ["a"]: "nope" });
      |                                            ~~~~~
-  85 |   });
-  86 | });
-  87 | 
+  84 |   });
+  85 | });
+  86 | 
 
-       at ./__typetests__/toAcceptProps.tst.tsx:84:44
+       at ./__typetests__/toAcceptProps.tst.tsx:83:44
 

@@ -75,9 +75,8 @@ describe("argument for 'target'", () => {
   });
 
   test("must only contain key-value pairs", () => {
-    const b = "no";
     const c = { c: true };
-    expect(Component).type.toAcceptProps({ a: "yes", b, ...c });
+    expect(Component).type.toAcceptProps({ a: "yes", b() {}, ...c });
   });
 
   test("property keys must be static identifiers or string literals", () => {

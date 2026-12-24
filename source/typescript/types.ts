@@ -50,6 +50,7 @@ export type RegularExpressionLiteral = tsAst.RegularExpressionLiteral | ts6.Regu
 export type Signature = tsApi.Signature | ts6.Signature;
 export type SignatureKind = tsApi.SignatureKind | ts6.SignatureKind;
 export type SourceFile = tsAst.SourceFile | ts6.SourceFile;
+export type ShorthandPropertyAssignment = tsAst.ShorthandPropertyAssignment | ts6.ShorthandPropertyAssignment;
 export type SpreadAssignment = tsAst.SpreadAssignment | ts6.SpreadAssignment;
 export type StringLiteral = tsAst.StringLiteral | ts6.StringLiteral;
 export type StringLiteralLikeNode = tsAst.StringLiteralLikeNode | ts6.StringLiteralLike;
