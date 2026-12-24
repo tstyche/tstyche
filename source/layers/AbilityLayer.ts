@@ -14,21 +14,13 @@ export class AbilityLayer {
   }
 
   close(diagnostics: Array<ts.Diagnostic>): void {
-    if (diagnostics.length > 0 && this.hasChanges()) {
-      this.#nodes.reverse();
+    for (const diagnostic of diagnostics) {
+      const owner = this.#nodes.findLast(
+        (node) =>
+          diagnosticBelongsToNode(diagnostic, node.matcherNode) || diagnosticBelongsToNode(diagnostic, node.source),
+      );
 
-      for (const diagnostic of diagnostics) {
-        for (const node of this.#nodes) {
-          if (
-            diagnosticBelongsToNode(diagnostic, node.matcherNode) ||
-            diagnosticBelongsToNode(diagnostic, node.source)
-          ) {
-            node.abilityDiagnostics.add(diagnostic);
-
-            break;
-          }
-        }
-      }
+      owner?.abilityDiagnostics.add(diagnostic);
     }
 
     this.#nodes = [];
@@ -39,263 +31,216 @@ export class AbilityLayer {
   }
 
   visitExpect(expect: ExpectNode): void {
+    switch (expect.matcherNameNode.name.text) {
+      case "toAcceptProps":
+        this.#toAcceptProps(expect);
+        break;
+
+      case "toBeApplicable":
+        this.#toBeApplicable(expect);
+        break;
+
+      case "toBeCallableWith":
+        this.#toBeCallableWith(expect);
+        break;
+
+      case "toBeConstructableWith":
+        this.#toBeConstructableWith(expect);
+        break;
+
+      case "toBeInstantiableWith":
+        this.#toBeInstantiableWith(expect);
+        break;
+
+      case "toHaveProperty":
+        this.#toHaveProperty(expect);
+        break;
+
+      default:
+        return;
+    }
+
+    this.#nodes.push(expect);
+  }
+
+  #toAcceptProps(expect: ExpectNode): void {
+    const sourceNode = expect.source[0];
+    const targetNode = expect.target?.[0];
+
+    if (
+      !sourceNode ||
+      !targetNode ||
+      !this.#ts.isCapitaizedIdentifierLike(sourceNode) ||
+      !this.#ts.isObjectLiteralExpression(targetNode) ||
+      !targetNode.properties.every(
+        (property) =>
+          (this.#ts.isPropertyAssignment(property) &&
+            (this.#ts.isIdentifier(property.name) || this.#ts.isStringLiteral(property.name))) ||
+          this.#ts.isShorthandPropertyAssignment(property) ||
+          this.#ts.isSpreadAssignment(property),
+      )
+    ) {
+      return;
+    }
+
     const expectStart = expect.node.getStart();
-    const expectExpressionEnd = expect.node.expression.getEnd();
-    const expectEnd = expect.node.getEnd();
     const matcherNameEnd = expect.matcherNameNode.getEnd();
     const matcherNodeEnd = expect.matcherNode.getEnd();
 
-    switch (expect.matcherNameNode.name.text) {
-      case "toAcceptProps": {
-        this.#nodes.push(expect);
+    const semicolon = this.#semicolon(expect);
+    const sourceText = sourceNode.getText();
 
-        const sourceNode = expect.source[0];
-        const targetNode = expect.target?.[0];
+    if (this.#ts.belongsToArgumentList(sourceNode)) {
+      this.#editor
+        .eraseTrailingComma(expect.source)
+        .erase(expectStart, matcherNodeEnd)
+        .update(expectStart, matcherNameEnd, semicolon)
+        .update(sourceNode.getStart() - 1, sourceNode.getEnd(), `<${sourceText}`);
+    } else {
+      const id = ["SC", expectStart, Date.now().toString(36)].join("_");
 
-        if (
-          !sourceNode ||
-          !targetNode ||
-          !this.#ts.isCapitaizedIdentifierLike(sourceNode) ||
-          !this.#ts.isObjectLiteralExpression(targetNode) ||
-          !targetNode.properties.every(
-            (property) =>
-              (this.#ts.isPropertyAssignment(property) &&
-                (this.#ts.isIdentifier(property.name) || this.#ts.isStringLiteral(property.name))) ||
-              this.#ts.isShorthandPropertyAssignment(property) ||
-              this.#ts.isSpreadAssignment(property),
-          )
-        ) {
-          return;
-        }
+      this.#editor
+        .erase(expectStart, matcherNodeEnd)
+        .update(expectStart, matcherNameEnd, `${semicolon}const ${id} = undefined as any as ${sourceText};<${id}`);
+    }
 
-        const sourceText = sourceNode.getText();
+    // The target object lies inside the erased range, so each part has to be written back.
+    for (const property of targetNode.properties) {
+      if (this.#ts.isPropertyAssignment(property)) {
+        const { name, initializer } = property;
+        const nameText = this.#ts.isStringLiteral(name) ? ` ${name.getText().slice(1, -1)} ` : name.getText();
 
-        if (this.#ts.belongsToArgumentList(sourceNode)) {
-          this.#editor
-            .eraseTrailingComma(expect.source)
-            .erase(expectStart, matcherNodeEnd)
-            .update(expectStart, matcherNameEnd, this.#ts.isChildOfExpressionStatement(expect.matcherNode) ? ";" : "")
-            .update(sourceNode.getStart() - 1, sourceNode.getEnd(), `<${sourceText}`);
-        } else {
-          const id = ["SC", expectStart, Date.now().toString(36)].join("_");
-
-          this.#editor
-            .erase(expectStart, matcherNodeEnd)
-            .update(
-              expectStart,
-              matcherNameEnd,
-              this.#ts.isChildOfExpressionStatement(expect.matcherNode)
-                ? `;const ${id} = undefined as any as ${sourceText};<${id}`
-                : `const ${id} = undefined as any as ${sourceText};<${id}`,
-            );
-        }
-
-        for (const property of targetNode.properties) {
-          if (this.#ts.isPropertyAssignment(property)) {
-            this.#editor
-              .update(
-                property.name.getStart(),
-                property.name.getEnd(),
-                this.#ts.isStringLiteral(property.name)
-                  ? ` ${property.name.getText().slice(1, -1)} `
-                  : property.name.getText(),
-              )
-              .insert(property.initializer.getStart(), "={")
-              .update(property.initializer.getStart(), property.initializer.getEnd(), property.initializer.getText())
-              .insert(property.initializer.getEnd(), "}");
-
-            continue;
-          }
-
-          if (this.#ts.isShorthandPropertyAssignment(property)) {
-            const name = property.name.getText();
-
-            this.#editor
-              .update(property.name.getStart(), property.name.getEnd(), name)
-              .insert(property.getEnd() + 1, `={${name}}`);
-
-            continue;
-          }
-
-          if (this.#ts.isSpreadAssignment(property)) {
-            this.#editor
-              .insert(property.getStart(), "{")
-              .update(property.getStart(), property.getEnd(), property.getText())
-              .insert(property.getEnd(), "}");
-          }
-        }
-
-        this.#editor.insert(matcherNodeEnd, "/>");
-
-        break;
-      }
-
-      case "toBeApplicable":
-        this.#nodes.push(expect);
-
-        this.#editor.erase(expectStart, expectExpressionEnd).erase(expectEnd, matcherNameEnd);
-
-        break;
-
-      case "toBeCallableWith": {
-        this.#nodes.push(expect);
-
-        const sourceNode = expect.source[0];
-
-        if (!sourceNode) {
-          return;
-        }
-
-        if (this.#ts.belongsToArgumentList(sourceNode)) {
-          this.#editor
-            .eraseTrailingComma(expect.source)
-            .update(
-              expectStart,
-              expectExpressionEnd,
-              this.#ts.isChildOfExpressionStatement(expect.matcherNode) ? ";" : "",
-            )
-            .erase(expectEnd, matcherNameEnd);
-        } else {
-          const sourceText = sourceNode.getFullText();
-
-          this.#editor.update(
-            expectStart,
-            matcherNameEnd,
-            this.#ts.isChildOfExpressionStatement(expect.matcherNode)
-              ? `;(undefined as any as ${sourceText})`
-              : `(undefined as any as ${sourceText})`,
-          );
-        }
-
-        break;
-      }
-
-      case "toBeConstructableWith": {
-        this.#nodes.push(expect);
-
-        const sourceNode = expect.source[0];
-
-        if (!sourceNode) {
-          return;
-        }
-
-        if (this.#ts.belongsToArgumentList(sourceNode)) {
-          this.#editor
-            .eraseTrailingComma(expect.source)
-            .update(
-              expectStart,
-              expectExpressionEnd,
-              this.#ts.isChildOfExpressionStatement(expect.matcherNode) ? "; new" : "new",
-            )
-            .erase(expectEnd, matcherNameEnd);
-        } else {
-          const sourceText = sourceNode.getFullText();
-
-          this.#editor.update(
-            expectStart,
-            matcherNameEnd,
-            this.#ts.isChildOfExpressionStatement(expect.matcherNode)
-              ? `;new (undefined as any as ${sourceText})`
-              : `new (undefined as any as ${sourceText})`,
-          );
-        }
-
-        break;
-      }
-
-      case "toBeInstantiableWith": {
-        this.#nodes.push(expect);
-
-        const sourceNode = expect.source[0];
-        const targetNode = expect.target?.[0];
-
-        if (!sourceNode || !targetNode || !this.#ts.isIdentifierLike(sourceNode)) {
-          return;
-        }
-
-        if (this.#ts.belongsToArgumentList(sourceNode)) {
-          this.#editor
-            .eraseTrailingComma(expect.source)
-            .update(
-              expectStart,
-              expectExpressionEnd,
-              this.#ts.isChildOfExpressionStatement(expect.matcherNode) ? ";" : "",
-            )
-            .erase(expectEnd, matcherNodeEnd);
-
-          if (this.#ts.isExpressionWithTypeArguments(sourceNode)) {
-            this.#editor.erase(sourceNode.expression.getEnd(), sourceNode.getEnd());
-          }
-        } else {
-          const sourceText = this.#ts.isTypeReferenceNode(sourceNode)
-            ? sourceNode.typeName.getFullText()
-            : sourceNode.getFullText();
-
-          this.#editor.update(
-            expectStart,
-            matcherNodeEnd,
-            this.#ts.isChildOfExpressionStatement(expect.matcherNode)
-              ? `;undefined as any as ${sourceText}`
-              : `undefined as any as ${sourceText}`,
-          );
-        }
-
-        const targetText = targetNode.getText().slice(1, -1);
-
-        if (targetText.trim().length > 0) {
-          this.#editor.update(
-            targetNode.getFullStart(),
-            targetNode.getEnd(),
-            `<${targetText}>`.padStart(targetNode.getFullWidth()),
-          );
-        }
-
-        break;
-      }
-
-      case "toHaveProperty": {
-        this.#nodes.push(expect);
-
-        const sourceNode = expect.source[0];
-        const targetNode = expect.target?.[0];
-
-        if (!sourceNode || !targetNode) {
-          return;
-        }
-
-        if (this.#ts.belongsToArgumentList(sourceNode)) {
-          this.#editor
-            .eraseTrailingComma(expect.source)
-            .update(
-              expectStart,
-              expectExpressionEnd,
-              this.#ts.isChildOfExpressionStatement(expect.matcherNode) ? ";" : "",
-            )
-            .erase(expectEnd, matcherNodeEnd);
-        } else {
-          const sourceText = sourceNode.getFullText();
-
-          this.#editor.update(
-            expectStart,
-            matcherNodeEnd,
-            this.#ts.isChildOfExpressionStatement(expect.matcherNode)
-              ? `;(undefined as any as ${sourceText})`
-              : `(undefined as any as ${sourceText})`,
-          );
-        }
-
-        const targetText = targetNode.getText();
-
-        if (targetText.trim().length > 0) {
-          this.#editor.update(
-            targetNode.getFullStart() - 1,
-            targetNode.getEnd() + 1,
-            `[${targetText}]`.padStart(targetNode.getFullWidth()),
-          );
-        }
-
-        break;
+        this.#editor.update(name.getStart(), name.getEnd(), nameText);
+        this.#wrapInBraces(initializer, "={");
+      } else if (this.#ts.isShorthandPropertyAssignment(property)) {
+        this.#restore(property.name);
+        this.#editor.insert(property.getEnd() + 1, `={${property.name.getText()}}`);
+      } else if (this.#ts.isSpreadAssignment(property)) {
+        this.#wrapInBraces(property, "{");
       }
     }
+
+    this.#editor.insert(matcherNodeEnd, "/>");
+  }
+
+  #toBeApplicable(expect: ExpectNode): void {
+    this.#editor
+      .erase(expect.node.getStart(), expect.node.expression.getEnd())
+      .erase(expect.node.getEnd(), expect.matcherNameNode.getEnd());
+  }
+
+  #toBeCallableWith(expect: ExpectNode): void {
+    const sourceNode = expect.source[0];
+
+    if (!sourceNode) {
+      return;
+    }
+
+    this.#replaceExpect(expect, sourceNode, {
+      end: expect.matcherNameNode.getEnd(),
+      fallback: `(undefined as any as ${sourceNode.getFullText()})`,
+    });
+  }
+
+  #toBeConstructableWith(expect: ExpectNode): void {
+    const sourceNode = expect.source[0];
+
+    if (!sourceNode) {
+      return;
+    }
+
+    this.#replaceExpect(expect, sourceNode, {
+      end: expect.matcherNameNode.getEnd(),
+      keyword: "new",
+      fallback: `new (undefined as any as ${sourceNode.getFullText()})`,
+    });
+  }
+
+  #toBeInstantiableWith(expect: ExpectNode): void {
+    const sourceNode = expect.source[0];
+    const targetNode = expect.target?.[0];
+
+    if (!sourceNode || !targetNode || !this.#ts.isIdentifierLike(sourceNode)) {
+      return;
+    }
+
+    const sourceText = this.#ts.isTypeReferenceNode(sourceNode)
+      ? sourceNode.typeName.getFullText()
+      : sourceNode.getFullText();
+
+    this.#replaceExpect(expect, sourceNode, {
+      end: expect.matcherNode.getEnd(),
+      fallback: `undefined as any as ${sourceText}`,
+    });
+
+    if (this.#ts.belongsToArgumentList(sourceNode) && this.#ts.isExpressionWithTypeArguments(sourceNode)) {
+      this.#editor.erase(sourceNode.expression.getEnd(), sourceNode.getEnd());
+    }
+
+    const targetText = targetNode.getText().slice(1, -1);
+
+    if (targetText.trim().length > 0) {
+      this.#editor.update(
+        targetNode.getFullStart(),
+        targetNode.getEnd(),
+        `<${targetText}>`.padStart(targetNode.getFullWidth()),
+      );
+    }
+  }
+
+  #toHaveProperty(expect: ExpectNode): void {
+    const sourceNode = expect.source[0];
+    const targetNode = expect.target?.[0];
+
+    if (!sourceNode || !targetNode) {
+      return;
+    }
+
+    this.#replaceExpect(expect, sourceNode, {
+      end: expect.matcherNode.getEnd(),
+      fallback: `(undefined as any as ${sourceNode.getFullText()})`,
+    });
+
+    const targetText = targetNode.getText();
+
+    if (targetText.trim().length > 0) {
+      this.#editor.update(
+        targetNode.getFullStart() - 1,
+        targetNode.getEnd() + 1,
+        `[${targetText}]`.padStart(targetNode.getFullWidth()),
+      );
+    }
+  }
+
+  #replaceExpect(
+    expect: ExpectNode,
+    sourceNode: ExpectNode["source"][number],
+    { end, keyword = "", fallback }: { end: number; keyword?: string; fallback: string },
+  ): void {
+    const expectStart = expect.node.getStart();
+    const semicolon = this.#semicolon(expect);
+
+    if (this.#ts.belongsToArgumentList(sourceNode)) {
+      this.#editor
+        .eraseTrailingComma(expect.source)
+        .update(expectStart, expect.node.expression.getEnd(), [semicolon, keyword].filter(Boolean).join(" "))
+        .erase(expect.node.getEnd(), end);
+    } else {
+      this.#editor.update(expectStart, end, semicolon + fallback);
+    }
+  }
+
+  #semicolon(expect: ExpectNode): ";" | "" {
+    return this.#ts.isChildOfExpressionStatement(expect.matcherNode) ? ";" : "";
+  }
+
+  #restore(node: ts.Node): void {
+    this.#editor.update(node.getStart(), node.getEnd(), node.getText());
+  }
+
+  #wrapInBraces(node: ts.Node, opening: "{" | "={"): void {
+    this.#editor.insert(node.getStart(), opening);
+    this.#restore(node);
+    this.#editor.insert(node.getEnd(), "}");
   }
 }
