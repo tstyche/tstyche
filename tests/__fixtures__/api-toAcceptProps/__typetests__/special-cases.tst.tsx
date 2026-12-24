@@ -76,4 +76,44 @@ describe("special cases", () => {
     expect(KebabCase).type.not.toAcceptProps({ "two-two": "test" });
     expect(KebabCase).type.toAcceptProps({ "two-two": "test" }); // fail
   });
+
+  test("when shorthand properties are provided", () => {
+    interface BoxProps {
+      id: string;
+      style: { color: string };
+    }
+
+    function Box({ id, style }: BoxProps) {
+      return <div id={id} style={style} />;
+    }
+
+    const id = "box";
+    const style = { color: "red" };
+
+    expect(Box).type.toAcceptProps({ id, style });
+    expect(Box).type.not.toAcceptProps({ id, style }); // fail
+
+    expect(Box).type.toAcceptProps({
+      id,
+      style,
+    });
+    expect(Box).type.not.toAcceptProps({
+      id,
+      style,
+    }); // fail
+
+    const color = "red";
+
+    expect(Box).type.not.toAcceptProps({ id, color });
+    expect(Box).type.toAcceptProps({ id, color }); // fail
+
+    expect(Box).type.not.toAcceptProps({
+      id,
+      color,
+    });
+    expect(Box).type.toAcceptProps({
+      id,
+      color,
+    }); // fail
+  });
 });

@@ -15,6 +15,7 @@ import type {
   PropertyAccessExpression,
   PropertyAssignment,
   RegularExpressionLiteral,
+  ShorthandPropertyAssignment,
   SourceFile,
   SpreadAssignment,
   StringLiteral,
@@ -93,6 +94,10 @@ export abstract class BaseAdapter {
 
   isRegularExpressionLiteral(node: Node): node is RegularExpressionLiteral {
     return node.kind === this.SyntaxKind.RegularExpressionLiteral;
+  }
+
+  isShorthandPropertyAssignment(node: Node): node is ShorthandPropertyAssignment {
+    return node.kind === this.SyntaxKind.ShorthandPropertyAssignment;
   }
 
   isSourceFile(node: Node): node is SourceFile {

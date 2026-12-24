@@ -61,6 +61,7 @@ export class AbilityLayer {
             (property) =>
               (this.#ts.isPropertyAssignment(property) &&
                 (this.#ts.isIdentifier(property.name) || this.#ts.isStringLiteral(property.name))) ||
+              this.#ts.isShorthandPropertyAssignment(property) ||
               this.#ts.isSpreadAssignment(property),
           )
         ) {
@@ -102,6 +103,16 @@ export class AbilityLayer {
               .insert(property.initializer.getStart(), "={")
               .update(property.initializer.getStart(), property.initializer.getEnd(), property.initializer.getText())
               .insert(property.initializer.getEnd(), "}");
+
+            continue;
+          }
+
+          if (this.#ts.isShorthandPropertyAssignment(property)) {
+            const name = property.name.getText();
+
+            this.#editor
+              .update(property.name.getStart(), property.name.getEnd(), name)
+              .insert(property.getEnd() + 1, `={${name}}`);
 
             continue;
           }
