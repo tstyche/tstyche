@@ -4,6 +4,8 @@ import type { CommandLineOptions } from "tstyche/api";
 describe("CommandLineOptions", () => {
   test("all options", () => {
     expect<CommandLineOptions>().type.toBeAssignableFrom({
+      checkDeclarationFiles: false,
+      checkSuppressedErrors: false,
       config: "./config/json",
       failFast: true,
       fetch: true,
@@ -28,6 +30,18 @@ describe("CommandLineOptions", () => {
 
   test("all options are optional", () => {
     expect<CommandLineOptions>().type.toBeAssignableFrom({});
+  });
+
+  test("'checkDeclarationFiles' option", () => {
+    expect<Pick<CommandLineOptions, "checkDeclarationFiles">>().type.toBe<{
+      checkDeclarationFiles?: boolean;
+    }>();
+  });
+
+  test("'checkSuppressedErrors' option", () => {
+    expect<Pick<CommandLineOptions, "checkSuppressedErrors">>().type.toBe<{
+      checkSuppressedErrors?: boolean;
+    }>();
   });
 
   test("'config' option", () => {

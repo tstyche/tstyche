@@ -51,6 +51,120 @@ const tsconfig = {
 const testFileName = getTestFileName(import.meta.url);
 const fixtureUrl = getFixtureFileUrl(testFileName, { generated: true });
 
+await test("'--checkDeclarationFiles' command line option", async (t) => {
+  t.afterEach(async () => {
+    await clearFixture(fixtureUrl);
+  });
+
+  await t.test("when enabled", async () => {
+    await writeFixture(fixtureUrl, {
+      ["__typetests__/ambient.d.ts"]: ambientFileText,
+      ["__typetests__/concat.d.ts"]: declarationFileText,
+      ["__typetests__/isNumber.test.ts"]: isNumberTestText,
+      ["__typetests__/isSample.test.ts"]: isSampleTestText,
+      ["__typetests__/isString.test.ts"]: isStringTestText,
+      ["__typetests__/Sample.ts"]: sourceFileText,
+      ["tsconfig.json"]: JSON.stringify(tsconfig, null, 2),
+    });
+
+    const { exitCode, stderr, stdout } = await spawnTyche(fixtureUrl, ["--checkDeclarationFiles", "true"]);
+
+    await assert.matchSnapshot(normalizeOutput(stderr), {
+      fileName: `${testFileName}-enabled-stderr`,
+      testFileUrl: import.meta.url,
+    });
+
+    await assert.matchSnapshot(normalizeOutput(stdout), {
+      fileName: `${testFileName}-enabled-stdout`,
+      testFileUrl: import.meta.url,
+    });
+
+    assert.equal(exitCode, 1);
+  });
+
+  await t.test("when disabled", async () => {
+    await writeFixture(fixtureUrl, {
+      ["__typetests__/ambient.d.ts"]: ambientFileText,
+      ["__typetests__/concat.d.ts"]: declarationFileText,
+      ["__typetests__/isNumber.test.ts"]: isNumberTestText,
+      ["__typetests__/isSample.test.ts"]: isSampleTestText,
+      ["__typetests__/isString.test.ts"]: isStringTestText,
+      ["__typetests__/Sample.ts"]: sourceFileText,
+      ["tsconfig.json"]: JSON.stringify(tsconfig, null, 2),
+    });
+
+    const { exitCode, stderr, stdout } = await spawnTyche(fixtureUrl, ["--checkDeclarationFiles", "false"]);
+
+    assert.equal(stderr, "");
+
+    await assert.matchSnapshot(normalizeOutput(stdout), {
+      fileName: `${testFileName}-disabled-stdout`,
+      testFileUrl: import.meta.url,
+    });
+
+    assert.equal(exitCode, 0);
+  });
+
+  await t.test("overrides configuration file option, when set to 'true'", async () => {
+    const config = {
+      checkDeclarationFiles: true,
+    };
+
+    await writeFixture(fixtureUrl, {
+      ["__typetests__/ambient.d.ts"]: ambientFileText,
+      ["__typetests__/concat.d.ts"]: declarationFileText,
+      ["__typetests__/isNumber.test.ts"]: isNumberTestText,
+      ["__typetests__/isSample.test.ts"]: isSampleTestText,
+      ["__typetests__/isString.test.ts"]: isStringTestText,
+      ["__typetests__/Sample.ts"]: sourceFileText,
+      ["tsconfig.json"]: JSON.stringify(tsconfig, null, 2),
+      ["tstyche.json"]: JSON.stringify(config, null, 2),
+    });
+
+    const { exitCode, stderr, stdout } = await spawnTyche(fixtureUrl, ["--checkDeclarationFiles", "false"]);
+
+    assert.equal(stderr, "");
+
+    await assert.matchSnapshot(normalizeOutput(stdout), {
+      fileName: `${testFileName}-overrides-checkDeclarationFiles-true-stdout`,
+      testFileUrl: import.meta.url,
+    });
+
+    assert.equal(exitCode, 0);
+  });
+
+  await t.test("overrides configuration file option, when set to 'false'", async () => {
+    const config = {
+      checkDeclarationFiles: false,
+    };
+
+    await writeFixture(fixtureUrl, {
+      ["__typetests__/ambient.d.ts"]: ambientFileText,
+      ["__typetests__/concat.d.ts"]: declarationFileText,
+      ["__typetests__/isNumber.test.ts"]: isNumberTestText,
+      ["__typetests__/isSample.test.ts"]: isSampleTestText,
+      ["__typetests__/isString.test.ts"]: isStringTestText,
+      ["__typetests__/Sample.ts"]: sourceFileText,
+      ["tsconfig.json"]: JSON.stringify(tsconfig, null, 2),
+      ["tstyche.json"]: JSON.stringify(config, null, 2),
+    });
+
+    const { exitCode, stderr, stdout } = await spawnTyche(fixtureUrl, ["--checkDeclarationFiles"]);
+
+    await assert.matchSnapshot(stderr, {
+      fileName: `${testFileName}-overrides-checkDeclarationFiles-false-stderr`,
+      testFileUrl: import.meta.url,
+    });
+
+    await assert.matchSnapshot(normalizeOutput(stdout), {
+      fileName: `${testFileName}-overrides-checkDeclarationFiles-false-stdout`,
+      testFileUrl: import.meta.url,
+    });
+
+    assert.equal(exitCode, 1);
+  });
+});
+
 await test("'checkDeclarationFiles' config file option", async (t) => {
   t.afterEach(async () => {
     await clearFixture(fixtureUrl);

@@ -44,14 +44,14 @@ export class Options {
     {
       brand: OptionBrand.Boolean,
       description: "Check declaration files for type errors.",
-      group: OptionGroup.ConfigFile,
+      group: OptionGroup.ConfigFile | OptionGroup.CommandLine,
       name: "checkDeclarationFiles",
     },
 
     {
       brand: OptionBrand.Boolean,
       description: "Check errors suppressed by '@ts-expect-error' directives.",
-      group: OptionGroup.ConfigFile,
+      group: OptionGroup.ConfigFile | OptionGroup.CommandLine,
       name: "checkSuppressedErrors",
     },
 

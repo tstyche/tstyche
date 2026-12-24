@@ -3,6 +3,8 @@ import type { TextFile, TextRange } from "#text";
 // #region -- Generated code, to update run: aube run build && aube run generate
 
 export interface CommandLineOptions {
+  checkDeclarationFiles?: boolean;
+  checkSuppressedErrors?: boolean;
   config?: string;
   failFast?: boolean;
   fetch?: boolean;
