@@ -98,4 +98,10 @@ describe("type argument for 'target'", () => {
     // @ts-expect-error!
     expect<Box<_>>().type.toBeInstantiableWith<string>();
   });
+
+  test("tuple members must not be labeled", () => {
+    expect<Box<_>>().type.toBeInstantiableWith<[contents: string]>();
+    expect<Box<_>>().type.not.toBeInstantiableWith<[contents: string]>();
+    expect(readOption).type.toBeInstantiableWith<[first: string, second?: number]>();
+  });
 });

@@ -199,8 +199,56 @@ Error: The type argument must be a tuple type.
    99 |     expect<Box<_>>().type.toBeInstantiableWith<string>();
       |                                                ~~~~~~
   100 |   });
-  101 | });
-  102 | 
+  101 | 
+  102 |   test("tuple members must not be labeled", () => {
 
         at ./__typetests__/toBeInstantiableWith.tst.ts:99:48
+
+Error: Tuple members must not be labeled.
+
+  101 | 
+  102 |   test("tuple members must not be labeled", () => {
+  103 |     expect<Box<_>>().type.toBeInstantiableWith<[contents: string]>();
+      |                                                 ~~~~~~~~
+  104 |     expect<Box<_>>().type.not.toBeInstantiableWith<[contents: string]>();
+  105 |     expect(readOption).type.toBeInstantiableWith<[first: string, second?: number]>();
+  106 |   });
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:103:49
+
+Error: Tuple members must not be labeled.
+
+  102 |   test("tuple members must not be labeled", () => {
+  103 |     expect<Box<_>>().type.toBeInstantiableWith<[contents: string]>();
+  104 |     expect<Box<_>>().type.not.toBeInstantiableWith<[contents: string]>();
+      |                                                     ~~~~~~~~
+  105 |     expect(readOption).type.toBeInstantiableWith<[first: string, second?: number]>();
+  106 |   });
+  107 | });
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:104:53
+
+Error: Tuple members must not be labeled.
+
+  103 |     expect<Box<_>>().type.toBeInstantiableWith<[contents: string]>();
+  104 |     expect<Box<_>>().type.not.toBeInstantiableWith<[contents: string]>();
+  105 |     expect(readOption).type.toBeInstantiableWith<[first: string, second?: number]>();
+      |                                                   ~~~~~
+  106 |   });
+  107 | });
+  108 | 
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:105:51
+
+Error: Tuple members must not be labeled.
+
+  103 |     expect<Box<_>>().type.toBeInstantiableWith<[contents: string]>();
+  104 |     expect<Box<_>>().type.not.toBeInstantiableWith<[contents: string]>();
+  105 |     expect(readOption).type.toBeInstantiableWith<[first: string, second?: number]>();
+      |                                                                  ~~~~~~
+  106 |   });
+  107 | });
+  108 | 
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:105:66
 
