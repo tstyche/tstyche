@@ -25,8 +25,8 @@ await test("TypeScript versions", async (t) => {
   const { resolutions } = /** @type {{ resolutions: Record<string, string> }} */ (JSON.parse(manifestText));
 
   const versions = Object.entries(resolutions)
-    .filter((resolution) => resolution[0].startsWith("5") || resolution[0].startsWith("6"))
-    .map((resolution) => resolution[1]);
+    .filter(([tag]) => /^\d/.test(tag))
+    .map(([, version]) => version);
 
   const testCases = ["5.4.2", ...versions];
 
