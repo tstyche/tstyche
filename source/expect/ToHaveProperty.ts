@@ -46,10 +46,11 @@ export class ToHaveProperty {
     const diagnostics: Array<Diagnostic> = [];
 
     const sourceType = this.#checker.getType(sourceNode);
+    const sourceTypeSymbol = this.#checker.getSymbol(sourceType);
 
     if (
-      // TODO disallow enum types, these are not objects
       sourceType.flags & (this.#ts.TypeFlags.Any | this.#ts.TypeFlags.Never) ||
+      (sourceTypeSymbol != null && sourceTypeSymbol.flags & this.#ts.SymbolFlags.Enum) ||
       !this.#checker.isTypeAssignableTo(sourceType, this.#checker.getNonPrimitiveType())
     ) {
       const expectedText = "of an object type";

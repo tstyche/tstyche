@@ -29,8 +29,13 @@ describe("type argument for 'source'", () => {
     expect<never>().type.toHaveProperty("runTest");
     expect(null).type.toHaveProperty("runTest");
     expect<"one" | "two">().type.toHaveProperty("runTest");
+    expect(Color).type.toHaveProperty("Red");
+    // @ts-expect-error!
+    expect(Result).type.toHaveProperty("Fail");
     expect<Color>().type.toHaveProperty("Red");
     expect<Result>().type.toHaveProperty("Fail");
+    expect<typeof Color>().type.toHaveProperty("Red");
+    expect<typeof Result>().type.toHaveProperty("Fail");
   });
 });
 

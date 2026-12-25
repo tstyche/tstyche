@@ -42,7 +42,7 @@ Error: The type argument must be of an object type.
      |            ~~~~~
   30 |     expect(null).type.toHaveProperty("runTest");
   31 |     expect<"one" | "two">().type.toHaveProperty("runTest");
-  32 |     expect<Color>().type.toHaveProperty("Red");
+  32 |     expect(Color).type.toHaveProperty("Red");
 
        at ./__typetests__/toHaveProperty.tst.ts:29:12
 
@@ -53,8 +53,8 @@ Error: The argument must be of an object type.
   30 |     expect(null).type.toHaveProperty("runTest");
      |            ~~~~
   31 |     expect<"one" | "two">().type.toHaveProperty("runTest");
-  32 |     expect<Color>().type.toHaveProperty("Red");
-  33 |     expect<Result>().type.toHaveProperty("Fail");
+  32 |     expect(Color).type.toHaveProperty("Red");
+  33 |     // @ts-expect-error!
 
        at ./__typetests__/toHaveProperty.tst.ts:30:12
 
@@ -64,57 +64,105 @@ Error: The type argument must be of an object type.
   30 |     expect(null).type.toHaveProperty("runTest");
   31 |     expect<"one" | "two">().type.toHaveProperty("runTest");
      |            ~~~~~~~~~~~~~
-  32 |     expect<Color>().type.toHaveProperty("Red");
-  33 |     expect<Result>().type.toHaveProperty("Fail");
-  34 |   });
+  32 |     expect(Color).type.toHaveProperty("Red");
+  33 |     // @ts-expect-error!
+  34 |     expect(Result).type.toHaveProperty("Fail");
 
        at ./__typetests__/toHaveProperty.tst.ts:31:12
 
-Error: The type argument must be of an object type.
+Error: The argument must be of an object type.
 
   30 |     expect(null).type.toHaveProperty("runTest");
   31 |     expect<"one" | "two">().type.toHaveProperty("runTest");
-  32 |     expect<Color>().type.toHaveProperty("Red");
+  32 |     expect(Color).type.toHaveProperty("Red");
      |            ~~~~~
-  33 |     expect<Result>().type.toHaveProperty("Fail");
-  34 |   });
-  35 | });
+  33 |     // @ts-expect-error!
+  34 |     expect(Result).type.toHaveProperty("Fail");
+  35 |     expect<Color>().type.toHaveProperty("Red");
 
        at ./__typetests__/toHaveProperty.tst.ts:32:12
 
+Error: The argument must be of an object type.
+
+  32 |     expect(Color).type.toHaveProperty("Red");
+  33 |     // @ts-expect-error!
+  34 |     expect(Result).type.toHaveProperty("Fail");
+     |            ~~~~~~
+  35 |     expect<Color>().type.toHaveProperty("Red");
+  36 |     expect<Result>().type.toHaveProperty("Fail");
+  37 |     expect<typeof Color>().type.toHaveProperty("Red");
+
+       at ./__typetests__/toHaveProperty.tst.ts:34:12
+
 Error: The type argument must be of an object type.
 
-  31 |     expect<"one" | "two">().type.toHaveProperty("runTest");
-  32 |     expect<Color>().type.toHaveProperty("Red");
-  33 |     expect<Result>().type.toHaveProperty("Fail");
-     |            ~~~~~~
-  34 |   });
-  35 | });
-  36 | 
+  33 |     // @ts-expect-error!
+  34 |     expect(Result).type.toHaveProperty("Fail");
+  35 |     expect<Color>().type.toHaveProperty("Red");
+     |            ~~~~~
+  36 |     expect<Result>().type.toHaveProperty("Fail");
+  37 |     expect<typeof Color>().type.toHaveProperty("Red");
+  38 |     expect<typeof Result>().type.toHaveProperty("Fail");
 
-       at ./__typetests__/toHaveProperty.tst.ts:33:12
+       at ./__typetests__/toHaveProperty.tst.ts:35:12
+
+Error: The type argument must be of an object type.
+
+  34 |     expect(Result).type.toHaveProperty("Fail");
+  35 |     expect<Color>().type.toHaveProperty("Red");
+  36 |     expect<Result>().type.toHaveProperty("Fail");
+     |            ~~~~~~
+  37 |     expect<typeof Color>().type.toHaveProperty("Red");
+  38 |     expect<typeof Result>().type.toHaveProperty("Fail");
+  39 |   });
+
+       at ./__typetests__/toHaveProperty.tst.ts:36:12
+
+Error: The type argument must be of an object type.
+
+  35 |     expect<Color>().type.toHaveProperty("Red");
+  36 |     expect<Result>().type.toHaveProperty("Fail");
+  37 |     expect<typeof Color>().type.toHaveProperty("Red");
+     |            ~~~~~~~~~~~~
+  38 |     expect<typeof Result>().type.toHaveProperty("Fail");
+  39 |   });
+  40 | });
+
+       at ./__typetests__/toHaveProperty.tst.ts:37:12
+
+Error: The type argument must be of an object type.
+
+  36 |     expect<Result>().type.toHaveProperty("Fail");
+  37 |     expect<typeof Color>().type.toHaveProperty("Red");
+  38 |     expect<typeof Result>().type.toHaveProperty("Fail");
+     |            ~~~~~~~~~~~~~
+  39 |   });
+  40 | });
+  41 | 
+
+       at ./__typetests__/toHaveProperty.tst.ts:38:12
 
 Error: An argument must be provided.
 
-  38 |   test("must be provided", () => {
-  39 |     // @ts-expect-error!
-  40 |     expect<{ test: () => void }>().type.toHaveProperty();
+  43 |   test("must be provided", () => {
+  44 |     // @ts-expect-error!
+  45 |     expect<{ test: () => void }>().type.toHaveProperty();
      |                                         ~~~~~~~~~~~~~~
-  41 |   });
-  42 | 
-  43 |   test("must be of type a string, number or symbol", () => {
+  46 |   });
+  47 | 
+  48 |   test("must be of type a string, number or symbol", () => {
 
-       at ./__typetests__/toHaveProperty.tst.ts:40:41
+       at ./__typetests__/toHaveProperty.tst.ts:45:41
 
 Error: The argument must be a string, number or symbol.
 
-  43 |   test("must be of type a string, number or symbol", () => {
-  44 |     // @ts-expect-error!
-  45 |     expect<{ test: () => void }>().type.toHaveProperty(["test"]);
+  48 |   test("must be of type a string, number or symbol", () => {
+  49 |     // @ts-expect-error!
+  50 |     expect<{ test: () => void }>().type.toHaveProperty(["test"]);
      |                                                        ~~~~~~~~
-  46 |   });
-  47 | });
-  48 | 
+  51 |   });
+  52 | });
+  53 | 
 
-       at ./__typetests__/toHaveProperty.tst.ts:45:56
+       at ./__typetests__/toHaveProperty.tst.ts:50:56
 
