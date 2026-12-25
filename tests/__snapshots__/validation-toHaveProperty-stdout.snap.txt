@@ -15,6 +15,6 @@ fail ./__typetests__/toHaveProperty.tst.ts
 Targets:    1 failed, 1 total
 Test files: 1 failed, 1 total
 Tests:      5 failed, 5 total
-Assertions: 10 failed, 1 passed, 11 total
-Suppressed: 2 ignored, 2 total
+Assertions: 14 failed, 1 passed, 15 total
+Suppressed: 3 ignored, 3 total
 Duration:   <<timestamp>>
