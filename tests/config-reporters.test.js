@@ -1,11 +1,24 @@
 import test from "node:test";
+import prettyAnsi from "pretty-ansi";
 import * as assert from "./__utilities__/assert.js";
 import { clearFixture, getFixtureFileUrl, getTestFileName, writeFixture } from "./__utilities__/fixture.js";
 import { normalizeOutput } from "./__utilities__/output.js";
+import { Process } from "./__utilities__/process.js";
 import { spawnTyche } from "./__utilities__/tstyche.js";
 
-const customReporterText = `export default class CustomReporter {
+const customReporterText = `import { BaseReporter } from "tstyche/api";
+
+export default class CustomReporter extends BaseReporter {
   on([event, payload]) {
+    if (this.resolvedConfig.watch) {
+      if (event === "run:end") {
+        console.info("Files:", payload.result.files.length);
+        console.info("");
+      }
+
+      return;
+    }
+
     if (event === "run:start") {
       console.info("Hello from custom reporter one!");
       console.info("");
@@ -162,6 +175,33 @@ await test("'--reporters' command line option", async (t) => {
 
     await assert.matchSnapshot(normalizeOutput(stdout), {
       fileName: `${testFileName}-summary-with-custom-stdout`,
+      testFileUrl: import.meta.url,
+    });
+
+    assert.equal(exitCode, 0);
+  });
+
+  await t.test("watch mode with custom reporter", async () => {
+    await writeFixture(fixtureUrl, {
+      ["__typetests__/isNumber.tst.ts"]: isNumberTestText,
+      ["__typetests__/isString.tst.ts"]: isStringTestText,
+      ["custom-reporter.js"]: customReporterText,
+    });
+
+    const process = new Process(fixtureUrl, ["--watch", "--reporters", "./custom-reporter.js"], {
+      env: { ["CI"]: undefined, ["TSTYCHE_NO_INTERACTIVE"]: "" },
+    });
+
+    await process.waitForIdle();
+
+    await process.write("x");
+
+    const { exitCode, stderr, stdout } = await process.waitForExit();
+
+    assert.equal(stderr, "");
+
+    await assert.matchSnapshot(prettyAnsi(normalizeOutput(stdout)), {
+      fileName: `${testFileName}-watch-mode-with-custom-stdout`,
       testFileUrl: import.meta.url,
     });
 
@@ -331,6 +371,38 @@ await test("'reporters' configuration option", async (t) => {
 
     await assert.matchSnapshot(normalizeOutput(stdout), {
       fileName: `${testFileName}-summary-with-custom-stdout`,
+      testFileUrl: import.meta.url,
+    });
+
+    assert.equal(exitCode, 0);
+  });
+
+  await t.test("watch mode with custom reporter", async () => {
+    const config = {
+      reporters: ["summary", "./custom-reporter.js"],
+    };
+
+    await writeFixture(fixtureUrl, {
+      ["__typetests__/isNumber.tst.ts"]: isNumberTestText,
+      ["__typetests__/isString.tst.ts"]: isStringTestText,
+      ["custom-reporter.js"]: customReporterText,
+      ["tstyche.json"]: JSON.stringify(config, null, 2),
+    });
+
+    const process = new Process(fixtureUrl, ["--watch"], {
+      env: { ["CI"]: undefined, ["TSTYCHE_NO_INTERACTIVE"]: "" },
+    });
+
+    await process.waitForIdle();
+
+    await process.write("x");
+
+    const { exitCode, stderr, stdout } = await process.waitForExit();
+
+    assert.equal(stderr, "");
+
+    await assert.matchSnapshot(prettyAnsi(normalizeOutput(stdout)), {
+      fileName: `${testFileName}-watch-mode-with-custom-stdout`,
       testFileUrl: import.meta.url,
     });
 

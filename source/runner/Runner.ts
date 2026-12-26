@@ -33,11 +33,6 @@ export class Runner {
   }
 
   async #addReporters() {
-    if (this.#resolvedConfig.watch && !environmentOptions.noInteractive) {
-      const watchReporter = new WatchReporter(this.#resolvedConfig);
-      this.#eventEmitter.addReporter(watchReporter);
-    }
-
     for (const reporter of this.#resolvedConfig.reporters) {
       switch (reporter) {
         case "dot": {
@@ -61,6 +56,11 @@ export class Runner {
           this.#eventEmitter.addReporter(customReporter);
         }
       }
+    }
+
+    if (this.#resolvedConfig.watch && !environmentOptions.noInteractive) {
+      const watchReporter = new WatchReporter(this.#resolvedConfig);
+      this.#eventEmitter.addReporter(watchReporter);
     }
   }
 

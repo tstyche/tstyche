@@ -1,0 +1,5 @@
+<clearTerminal>
+Files: <yellow>2</color>
+
+Press a to run all tests.
+Press x to exit.
