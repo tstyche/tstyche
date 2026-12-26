@@ -10,24 +10,26 @@ const customReporterText = `import { BaseReporter } from "tstyche/api";
 
 export default class CustomReporter extends BaseReporter {
   on([event, payload]) {
-    if (this.resolvedConfig.watch) {
-      if (event === "run:end") {
-        console.info("Files:", payload.result.files.length);
-        console.info("");
-      }
-
-      return;
-    }
-
     if (event === "run:start") {
-      console.info("Hello from custom reporter one!");
+      console.info("Hello from custom reporter!");
       console.info("");
+
+      if (this.resolvedConfig.watch) {
+        return;
+      }
 
       for (const file of payload.result.files) {
         console.info(file.path);
       }
 
       console.info("");
+    }
+
+    if (event === "run:end") {
+      if (this.resolvedConfig.watch) {
+        console.info("Files:", payload.result.files.length);
+        console.info("");
+      }
     }
   }
 }

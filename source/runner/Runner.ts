@@ -3,8 +3,8 @@ import { environmentOptions } from "#environment";
 import { EventEmitter } from "#events";
 import { FilePosition } from "#file";
 import { CancellationHandler, ResultHandler } from "#handlers";
-import { OutputService, prologueText } from "#output";
-import { DotReporter, ListReporter, type Reporter, SummaryReporter, WatchReporter } from "#reporters";
+import { OutputService } from "#output";
+import { DotReporter, ListReporter, PrologueReporter, type Reporter, SummaryReporter, WatchReporter } from "#reporters";
 import { Result, TargetResult } from "#result";
 import { Store } from "#store";
 import { CancellationReason, CancellationToken } from "#token";
@@ -33,6 +33,8 @@ export class Runner {
   }
 
   async #addReporters() {
+    this.#eventEmitter.addReporter(new PrologueReporter(this.#resolvedConfig));
+
     for (const reporter of this.#resolvedConfig.reporters) {
       switch (reporter) {
         case "dot": {
@@ -67,10 +69,6 @@ export class Runner {
   async run(files: Array<string | URL | FilePosition>, cancellationToken = new CancellationToken()): Promise<void> {
     if (this.#resolvedConfig.quiet) {
       OutputService.outputStream.disable();
-    }
-
-    if (!this.#resolvedConfig.watch) {
-      OutputService.writeMessage(prologueText(Runner.version, this.#resolvedConfig.rootPath));
     }
 
     const filePositions = files.map((file) => (file instanceof FilePosition ? file : new FilePosition(file)));

@@ -1,4 +1,6 @@
 <clearTerminal>
+Hello from custom reporter!
+
 Files: <yellow>2</color>
 
 Press a to run all tests.

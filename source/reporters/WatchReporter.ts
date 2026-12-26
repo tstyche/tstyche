@@ -5,10 +5,6 @@ import type { ReporterEvent } from "./types.js";
 export class WatchReporter extends BaseReporter {
   on([event, payload]: ReporterEvent): void {
     switch (event) {
-      case "run:start":
-        OutputService.clearTerminal();
-        break;
-
       case "run:end":
         OutputService.writeMessage(watchUsageText());
         break;
