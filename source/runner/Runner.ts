@@ -1,10 +1,9 @@
 import type { ResolvedConfig } from "#config";
-import { environmentOptions } from "#environment";
 import { EventEmitter } from "#events";
 import { FilePosition } from "#file";
 import { CancellationHandler, ResultHandler } from "#handlers";
-import { OutputService, prologueText } from "#output";
-import { DotReporter, ListReporter, type Reporter, SummaryReporter, WatchReporter } from "#reporters";
+import { OutputService } from "#output";
+import { DotReporter, ListReporter, PrologueReporter, type Reporter, SummaryReporter, WatchReporter } from "#reporters";
 import { Result, TargetResult } from "#result";
 import { Store } from "#store";
 import { CancellationReason, CancellationToken } from "#token";
@@ -33,10 +32,7 @@ export class Runner {
   }
 
   async #addReporters() {
-    if (this.#resolvedConfig.watch && !environmentOptions.noInteractive) {
-      const watchReporter = new WatchReporter(this.#resolvedConfig);
-      this.#eventEmitter.addReporter(watchReporter);
-    }
+    this.#eventEmitter.addReporter(new PrologueReporter(this.#resolvedConfig));
 
     for (const reporter of this.#resolvedConfig.reporters) {
       switch (reporter) {
@@ -62,15 +58,16 @@ export class Runner {
         }
       }
     }
+
+    if (this.#resolvedConfig.watch) {
+      const watchReporter = new WatchReporter(this.#resolvedConfig);
+      this.#eventEmitter.addReporter(watchReporter);
+    }
   }
 
   async run(files: Array<string | URL | FilePosition>, cancellationToken = new CancellationToken()): Promise<void> {
     if (this.#resolvedConfig.quiet) {
       OutputService.outputStream.disable();
-    }
-
-    if (!this.#resolvedConfig.watch) {
-      OutputService.writeMessage(prologueText(Runner.version, this.#resolvedConfig.rootPath));
     }
 
     const filePositions = files.map((file) => (file instanceof FilePosition ? file : new FilePosition(file)));

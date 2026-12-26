@@ -1,6 +1,6 @@
 ···· TSTyche <<version>> at <<basePath>>/tests/__fixtures__/.generated/config-reporters
 
-Hello from custom reporter one!
+Hello from custom reporter!
 
 <<basePath>>/tests/__fixtures__/.generated/config-reporters/__typetests__/isNumber.tst.ts
 <<basePath>>/tests/__fixtures__/.generated/config-reporters/__typetests__/isString.tst.ts

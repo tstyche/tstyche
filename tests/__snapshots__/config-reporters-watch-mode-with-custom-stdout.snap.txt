@@ -1,0 +1,7 @@
+<clearTerminal>
+Hello from custom reporter!
+
+Files: 2
+
+Press a to run all tests.
+Press x to exit.
