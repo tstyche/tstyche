@@ -1,5 +1,4 @@
 import type { ResolvedConfig } from "#config";
-import { environmentOptions } from "#environment";
 import { EventEmitter } from "#events";
 import { FilePosition } from "#file";
 import { CancellationHandler, ResultHandler } from "#handlers";
@@ -60,7 +59,7 @@ export class Runner {
       }
     }
 
-    if (this.#resolvedConfig.watch && !environmentOptions.noInteractive) {
+    if (this.#resolvedConfig.watch) {
       const watchReporter = new WatchReporter(this.#resolvedConfig);
       this.#eventEmitter.addReporter(watchReporter);
     }

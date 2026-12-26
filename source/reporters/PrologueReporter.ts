@@ -1,3 +1,4 @@
+import { environmentOptions } from "#environment";
 import { OutputService, prologueText } from "#output";
 import { Runner } from "#runner";
 import { BaseReporter } from "./BaseReporter.js";
@@ -10,7 +11,7 @@ export class PrologueReporter extends BaseReporter {
         if (!this.resolvedConfig.watch) {
           OutputService.writeMessage(prologueText(Runner.version, this.resolvedConfig.rootPath));
         } else {
-          OutputService.clearTerminal();
+          !environmentOptions.noInteractive && OutputService.clearTerminal();
         }
         break;
     }
