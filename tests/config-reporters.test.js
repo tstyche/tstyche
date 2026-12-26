@@ -27,7 +27,7 @@ export default class CustomReporter extends BaseReporter {
 
     if (event === "run:end") {
       if (this.resolvedConfig.watch) {
-        console.info("Files:", payload.result.files.length);
+        console.info(\`Files: \${payload.result.files.length}\`);
         console.info("");
       }
     }

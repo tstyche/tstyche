@@ -1,7 +1,7 @@
 <clearTerminal>
 Hello from custom reporter!
 
-Files: <yellow>2</color>
+Files: 2
 
 Press a to run all tests.
 Press x to exit.
