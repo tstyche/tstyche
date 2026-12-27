@@ -1,5 +1,19 @@
 # Changelog
 
+## [8.1.0] - 2026-12-27
+
+### Added
+
+- Add `CancellationReason.Shutdown` and deprecate `CancellationReason.WatchClose` ([#831](https://github.com/tstyche/tstyche/pull/831))
+- Add `--checkDeclarationFiles` and `--checkSuppressedErrors` command line options ([#834](https://github.com/tstyche/tstyche/pull/834))
+- Allow passing shorthand properties to the `.toAcceptProps()` matcher ([#835](https://github.com/tstyche/tstyche/pull/835))
+
+### Fixed
+
+- Reject labeled tuple members passed to the `.toBeInstantiableWith()` matcher ([#836](https://github.com/tstyche/tstyche/pull/836))
+- Disallow testing enums with the `.toHaveProperty()` matcher ([#839](https://github.com/tstyche/tstyche/pull/839))
+- Load the `WatchReporter` after custom reporters ([#841](https://github.com/tstyche/tstyche/pull/841))
+
 ## [8.0.0] - 2026-12-18
 
 ### Added
@@ -1151,6 +1165,7 @@ _Stable release based on [1.0.0-rc.2]._
 
 _First pre-release._
 
+[8.1.0]: https://github.com/tstyche/tstyche/releases/tag/v8.1.0
 [8.0.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0
 [8.0.0-rc.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-rc.0
 [8.0.0-beta.3]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-beta.3
