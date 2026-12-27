@@ -8,11 +8,15 @@ export class PrologueReporter extends BaseReporter {
   on([event]: ReporterEvent): void {
     switch (event) {
       case "run:start":
-        if (!this.resolvedConfig.watch) {
-          OutputService.writeMessage(prologueText(Runner.version, this.resolvedConfig.rootPath));
-        } else {
-          !environmentOptions.noInteractive && OutputService.clearTerminal();
+        if (this.resolvedConfig.watch) {
+          if (!environmentOptions.noInteractive) {
+            OutputService.clearTerminal();
+          }
+
+          break;
         }
+
+        OutputService.writeMessage(prologueText(Runner.version, this.resolvedConfig.rootPath));
         break;
     }
   }

@@ -7,11 +7,15 @@ export class WatchReporter extends BaseReporter {
   on([event, payload]: ReporterEvent): void {
     switch (event) {
       case "run:end":
-        !environmentOptions.noInteractive && OutputService.writeMessage(watchUsageText());
+        if (!environmentOptions.noInteractive) {
+          OutputService.writeMessage(watchUsageText());
+        }
         break;
 
       case "watch:error":
-        !environmentOptions.noInteractive && OutputService.clearTerminal();
+        if (!environmentOptions.noInteractive) {
+          OutputService.clearTerminal();
+        }
 
         for (const diagnostic of payload.diagnostics) {
           OutputService.writeError(diagnosticText(diagnostic));

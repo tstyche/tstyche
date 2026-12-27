@@ -111,7 +111,9 @@ export class Cli {
         cancellationToken.reset();
         exitCodeHandler.reset();
 
-        OutputService.clearTerminal();
+        if (!environmentOptions.noInteractive) {
+          OutputService.clearTerminal();
+        }
 
         this.#eventEmitter.addHandler(cancellationHandler);
         this.#eventEmitter.addReporter(setupReporter);
