@@ -5,6 +5,7 @@ uses TypeScript <<version>> with ./tsconfig-exact.json
 pass ./__typetests__/call-signatures.tst.ts
 pass ./__typetests__/classes.tst.ts
 pass ./__typetests__/conditional.tst.ts
+pass ./__typetests__/contextual-inference.tst.ts
 pass ./__typetests__/enums.tst.ts
 fail ./__typetests__/infinite-recursion.tst.ts
 
@@ -22,7 +23,7 @@ pass ./__typetests__/tuples.tst.ts
 pass ./__typetests__/unions.tst.ts
 
 Targets:    1 failed, 1 total
-Test files: 1 failed, 16 passed, 17 total
-Tests:      103 passed, 103 total
-Assertions: 2 failed, 743 passed, 745 total
+Test files: 1 failed, 17 passed, 18 total
+Tests:      105 passed, 105 total
+Assertions: 2 failed, 753 passed, 755 total
 Duration:   <<timestamp>>
