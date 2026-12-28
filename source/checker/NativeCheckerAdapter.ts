@@ -1,3 +1,4 @@
+import type * as tsAst from "typescript/ast";
 import type * as tsApi from "typescript/sync";
 import type * as ts from "#typescript";
 import { BaseCheckerAdapter } from "./BaseCheckerAdapter.js";
@@ -149,6 +150,23 @@ export class NativeCheckerAdapter extends BaseCheckerAdapter {
       this.getDeclarationModifierFlags(typeParameter.getSymbol()!) &
       (this.ts.ModifierFlags.In | this.ts.ModifierFlags.Out | this.ts.ModifierFlags.Const)
     );
+  }
+
+  // TODO remove this workaround after dropping support for TypeScript 7.1
+  override getType(node: ts.Node): ts.Type {
+    const nodes = [node as tsAst.Node];
+    let parent = (node as tsAst.Node).parent;
+
+    while (parent != null) {
+      if (this.ts.isCallExpression(parent as ts.Node)) {
+        nodes.unshift(parent);
+      }
+
+      parent = parent.parent;
+    }
+
+    // resolving enclosing calls before 'node' avoids wrong inference
+    return this.checker.getTypeAtLocation(nodes).at(-1)!;
   }
 
   isReadonlyProperty(symbol: ts.Symbol): boolean {

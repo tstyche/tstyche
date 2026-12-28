@@ -48,6 +48,7 @@ await test("toBe", async (t) => {
       "call-signatures",
       "classes",
       "conditional",
+      "contextual-inference",
       "enums",
       "infinite-recursion",
       "interfaces",
