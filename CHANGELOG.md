@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.1.1] - 2026-12-28
+
+### Fixed
+
+- Work around TypeScript 7.1 inferring `never` in nested callbacks ([#842](https://github.com/tstyche/tstyche/pull/842))
+
 ## [8.1.0] - 2026-12-27
 
 ### Added
@@ -1165,6 +1171,7 @@ _Stable release based on [1.0.0-rc.2]._
 
 _First pre-release._
 
+[8.1.1]: https://github.com/tstyche/tstyche/releases/tag/v8.1.1
 [8.1.0]: https://github.com/tstyche/tstyche/releases/tag/v8.1.0
 [8.0.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0
 [8.0.0-rc.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0-rc.0
