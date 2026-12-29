@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.1.2] - 2026-12-29
+
+### Fixed
+
+- Prevent OOM by releasing the type checker after each file⁠ ([#843](https://github.com/tstyche/tstyche/pull/843))
+
 ## [8.1.1] - 2026-12-28
 
 ### Fixed
@@ -1171,6 +1177,7 @@ _Stable release based on [1.0.0-rc.2]._
 
 _First pre-release._
 
+[8.1.2]: https://github.com/tstyche/tstyche/releases/tag/v8.1.2
 [8.1.1]: https://github.com/tstyche/tstyche/releases/tag/v8.1.1
 [8.1.0]: https://github.com/tstyche/tstyche/releases/tag/v8.1.0
 [8.0.0]: https://github.com/tstyche/tstyche/releases/tag/v8.0.0
