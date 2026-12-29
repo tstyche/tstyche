@@ -62,9 +62,7 @@ export class FileRunner {
     file: FilePosition,
     fileResult: FileResult,
     runModeFlags: RunModeFlags,
-  ): Promise<
-    { checker: Checker; program: ts.Program; runModeFlags: RunModeFlags; testTree: TestTree } | undefined
-  > {
+  ): Promise<{ checker: Checker; program: ts.Program; runModeFlags: RunModeFlags; testTree: TestTree } | undefined> {
     const syntacticDiagnostics = this.#projectService.getSyntacticDiagnostics(file.path);
 
     if (syntacticDiagnostics.length > 0) {
