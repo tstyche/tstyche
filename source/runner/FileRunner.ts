@@ -1,4 +1,5 @@
 import { pathToFileURL } from "node:url";
+import type { Checker } from "#checker";
 import { CollectService, type TestTree } from "#collect";
 import { Directive, type ResolvedConfig } from "#config";
 import { Diagnostic, type DiagnosticsHandler } from "#diagnostic";
@@ -61,7 +62,7 @@ export class FileRunner {
     file: FilePosition,
     fileResult: FileResult,
     runModeFlags: RunModeFlags,
-  ): Promise<{ runModeFlags: RunModeFlags; testTree: TestTree } | undefined> {
+  ): Promise<{ checker: Checker; program: ts.Program; runModeFlags: RunModeFlags; testTree: TestTree } | undefined> {
     const syntacticDiagnostics = this.#projectService.getSyntacticDiagnostics(file.path);
 
     if (syntacticDiagnostics.length > 0) {
@@ -102,11 +103,15 @@ export class FileRunner {
       return this.#resolveFileFacts(file, fileResult, runModeFlags);
     }
 
+    // must be obtained before collecting the test tree, because the layers update the file
+    const checker = this.#projectService.getChecker();
+    const program = this.#projectService.getProgram();
+
     const testTree = this.#collectService.createTestTree(sourceFile, semanticDiagnostics);
 
     this.#suppressedService.match(testTree);
 
-    return { runModeFlags, testTree };
+    return { checker, program, runModeFlags, testTree };
   }
 
   async #run(file: FilePosition, fileResult: FileResult, cancellationToken: CancellationToken) {
@@ -128,8 +133,8 @@ export class FileRunner {
 
     const testTreeWalker = new TestTreeWalker(
       this.#ts,
-      facts.testTree.program,
-      facts.testTree.checker,
+      facts.program,
+      facts.checker,
       this.#resolvedConfig,
       onFileDiagnostics,
       {
