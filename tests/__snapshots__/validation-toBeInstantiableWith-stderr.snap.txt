@@ -224,7 +224,7 @@ Error: Tuple members must not be labeled.
       |                                                     ~~~~~~~~
   105 |     expect(readOption).type.toBeInstantiableWith<[first: string, second?: number]>();
   106 |   });
-  107 | });
+  107 | 
 
         at ./__typetests__/toBeInstantiableWith.tst.ts:104:53
 
@@ -235,8 +235,8 @@ Error: Tuple members must not be labeled.
   105 |     expect(readOption).type.toBeInstantiableWith<[first: string, second?: number]>();
       |                                                   ~~~~~
   106 |   });
-  107 | });
-  108 | 
+  107 | 
+  108 |   test("tuple members must not be optional", () => {
 
         at ./__typetests__/toBeInstantiableWith.tst.ts:105:51
 
@@ -247,8 +247,104 @@ Error: Tuple members must not be labeled.
   105 |     expect(readOption).type.toBeInstantiableWith<[first: string, second?: number]>();
       |                                                                  ~~~~~~
   106 |   });
-  107 | });
-  108 | 
+  107 | 
+  108 |   test("tuple members must not be optional", () => {
 
         at ./__typetests__/toBeInstantiableWith.tst.ts:105:66
+
+Error: Tuple members must not be optional.
+
+  107 | 
+  108 |   test("tuple members must not be optional", () => {
+  109 |     expect<Box<_>>().type.toBeInstantiableWith<[string?]>();
+      |                                                 ~~~~~~~
+  110 |     expect<Box<_>>().type.toBeInstantiableWith<[number, string?]>();
+  111 |     expect<Box<_>>().type.not.toBeInstantiableWith<[string?]>();
+  112 |     expect<Box<_>>().type.not.toBeInstantiableWith<[number, string?]>();
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:109:49
+
+Error: Tuple members must not be optional.
+
+  108 |   test("tuple members must not be optional", () => {
+  109 |     expect<Box<_>>().type.toBeInstantiableWith<[string?]>();
+  110 |     expect<Box<_>>().type.toBeInstantiableWith<[number, string?]>();
+      |                                                         ~~~~~~~
+  111 |     expect<Box<_>>().type.not.toBeInstantiableWith<[string?]>();
+  112 |     expect<Box<_>>().type.not.toBeInstantiableWith<[number, string?]>();
+  113 |   });
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:110:57
+
+Error: Tuple members must not be optional.
+
+  109 |     expect<Box<_>>().type.toBeInstantiableWith<[string?]>();
+  110 |     expect<Box<_>>().type.toBeInstantiableWith<[number, string?]>();
+  111 |     expect<Box<_>>().type.not.toBeInstantiableWith<[string?]>();
+      |                                                     ~~~~~~~
+  112 |     expect<Box<_>>().type.not.toBeInstantiableWith<[number, string?]>();
+  113 |   });
+  114 | 
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:111:53
+
+Error: Tuple members must not be optional.
+
+  110 |     expect<Box<_>>().type.toBeInstantiableWith<[number, string?]>();
+  111 |     expect<Box<_>>().type.not.toBeInstantiableWith<[string?]>();
+  112 |     expect<Box<_>>().type.not.toBeInstantiableWith<[number, string?]>();
+      |                                                             ~~~~~~~
+  113 |   });
+  114 | 
+  115 |   test("tuple members must not be rest or spread elements", () => {
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:112:61
+
+Error: Tuple members must not be rest or spread elements.
+
+  114 | 
+  115 |   test("tuple members must not be rest or spread elements", () => {
+  116 |     expect<Box<_>>().type.toBeInstantiableWith<[...[string, number]]>();
+      |                                                 ~~~~~~~~~~~~~~~~~~~
+  117 |     expect<Box<_>>().type.toBeInstantiableWith<[string, ...Array<number>]>();
+  118 |     expect<Box<_>>().type.not.toBeInstantiableWith<[...[string, number]]>();
+  119 |     expect<Box<_>>().type.not.toBeInstantiableWith<[string, ...Array<number>]>();
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:116:49
+
+Error: Tuple members must not be rest or spread elements.
+
+  115 |   test("tuple members must not be rest or spread elements", () => {
+  116 |     expect<Box<_>>().type.toBeInstantiableWith<[...[string, number]]>();
+  117 |     expect<Box<_>>().type.toBeInstantiableWith<[string, ...Array<number>]>();
+      |                                                         ~~~~~~~~~~~~~~~~
+  118 |     expect<Box<_>>().type.not.toBeInstantiableWith<[...[string, number]]>();
+  119 |     expect<Box<_>>().type.not.toBeInstantiableWith<[string, ...Array<number>]>();
+  120 |   });
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:117:57
+
+Error: Tuple members must not be rest or spread elements.
+
+  116 |     expect<Box<_>>().type.toBeInstantiableWith<[...[string, number]]>();
+  117 |     expect<Box<_>>().type.toBeInstantiableWith<[string, ...Array<number>]>();
+  118 |     expect<Box<_>>().type.not.toBeInstantiableWith<[...[string, number]]>();
+      |                                                     ~~~~~~~~~~~~~~~~~~~
+  119 |     expect<Box<_>>().type.not.toBeInstantiableWith<[string, ...Array<number>]>();
+  120 |   });
+  121 | });
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:118:53
+
+Error: Tuple members must not be rest or spread elements.
+
+  117 |     expect<Box<_>>().type.toBeInstantiableWith<[string, ...Array<number>]>();
+  118 |     expect<Box<_>>().type.not.toBeInstantiableWith<[...[string, number]]>();
+  119 |     expect<Box<_>>().type.not.toBeInstantiableWith<[string, ...Array<number>]>();
+      |                                                             ~~~~~~~~~~~~~~~~
+  120 |   });
+  121 | });
+  122 | 
+
+        at ./__typetests__/toBeInstantiableWith.tst.ts:119:61
 

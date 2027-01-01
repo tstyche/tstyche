@@ -11,11 +11,13 @@ import type {
   Node,
   NumericLiteral,
   ObjectLiteralExpression,
+  OptionalTypeNode,
   ParameterDeclaration,
   ParenthesizedExpression,
   PropertyAccessExpression,
   PropertyAssignment,
   RegularExpressionLiteral,
+  RestTypeNode,
   ShorthandPropertyAssignment,
   SourceFile,
   SpreadAssignment,
@@ -81,6 +83,10 @@ export abstract class BaseAdapter {
     return node.kind === this.SyntaxKind.ObjectLiteralExpression;
   }
 
+  isOptionalTypeNode(node: Node): node is OptionalTypeNode {
+    return node.kind === this.SyntaxKind.OptionalType;
+  }
+
   isParameterDeclaration(node: Node): node is ParameterDeclaration {
     return node.kind === this.SyntaxKind.Parameter;
   }
@@ -99,6 +105,10 @@ export abstract class BaseAdapter {
 
   isRegularExpressionLiteral(node: Node): node is RegularExpressionLiteral {
     return node.kind === this.SyntaxKind.RegularExpressionLiteral;
+  }
+
+  isRestTypeNode(node: Node): node is RestTypeNode {
+    return node.kind === this.SyntaxKind.RestType;
   }
 
   isShorthandPropertyAssignment(node: Node): node is ShorthandPropertyAssignment {
