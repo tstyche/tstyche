@@ -42,10 +42,21 @@ export class ToBeInstantiableWith extends AbilityMatcherBase {
     const diagnostics: Array<Diagnostic> = [];
 
     for (const element of targetNode.elements) {
-      if (this.ts.isNamedTupleMember(element)) {
-        const text = "Tuple members must not be labeled.";
-        const origin = DiagnosticOrigin.fromNode(element.name);
+      let text: string | undefined;
+      let origin: DiagnosticOrigin | undefined;
 
+      if (this.ts.isNamedTupleMember(element)) {
+        text = "Tuple members must not be labeled.";
+        origin = DiagnosticOrigin.fromNode(element.name);
+      } else if (this.ts.isOptionalTypeNode(element)) {
+        text = "Tuple members must not be optional.";
+        origin = DiagnosticOrigin.fromNode(element);
+      } else if (this.ts.isRestTypeNode(element)) {
+        text = "Tuple members must not be rest or spread elements.";
+        origin = DiagnosticOrigin.fromNode(element);
+      }
+
+      if (text != null) {
         diagnostics.push(Diagnostic.error(text, origin));
       }
     }

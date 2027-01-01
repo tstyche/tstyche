@@ -165,7 +165,12 @@ export class AbilityLayer {
       !targetNode ||
       !this.#ts.isIdentifierLike(sourceNode) ||
       !this.#ts.isTupleTypeNode(targetNode) ||
-      targetNode.elements.some((element) => this.#ts.isNamedTupleMember(element))
+      targetNode.elements.some(
+        (element) =>
+          this.#ts.isNamedTupleMember(element) ||
+          this.#ts.isOptionalTypeNode(element) ||
+          this.#ts.isRestTypeNode(element),
+      )
     ) {
       return;
     }

@@ -104,4 +104,18 @@ describe("type argument for 'target'", () => {
     expect<Box<_>>().type.not.toBeInstantiableWith<[contents: string]>();
     expect(readOption).type.toBeInstantiableWith<[first: string, second?: number]>();
   });
+
+  test("tuple members must not be optional", () => {
+    expect<Box<_>>().type.toBeInstantiableWith<[string?]>();
+    expect<Box<_>>().type.toBeInstantiableWith<[number, string?]>();
+    expect<Box<_>>().type.not.toBeInstantiableWith<[string?]>();
+    expect<Box<_>>().type.not.toBeInstantiableWith<[number, string?]>();
+  });
+
+  test("tuple members must not be rest or spread elements", () => {
+    expect<Box<_>>().type.toBeInstantiableWith<[...[string, number]]>();
+    expect<Box<_>>().type.toBeInstantiableWith<[string, ...Array<number>]>();
+    expect<Box<_>>().type.not.toBeInstantiableWith<[...[string, number]]>();
+    expect<Box<_>>().type.not.toBeInstantiableWith<[string, ...Array<number>]>();
+  });
 });
